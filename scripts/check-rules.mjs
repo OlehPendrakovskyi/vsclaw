@@ -1208,7 +1208,7 @@ export function checkRules(root, api) {
     // its config path rather than by position, and closed when the run ends.
     const snapshot = api.createSnapshot({ openProjects: [TS_CONFIG_PATH] });
     try {
-        const project = snapshot.getProject(TS_CONFIG_PATH);
+        const project = snapshot.getConfiguredProject(TS_CONFIG_PATH);
         const program = project.program;
         const checker = wrapChecker(project.checker, project);
         for (const file of files) {
