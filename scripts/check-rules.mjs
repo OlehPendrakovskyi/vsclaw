@@ -30,9 +30,9 @@ import { pathToFileURL } from 'node:url';
 // while the Checker provides getSymbolAtLocation / getTypeAtLocation / getAliasedSymbol /
 // getExportSpecifierLocalTargetSymbol / getShorthandAssignmentValueSymbol. Each checker call is a
 // round trip to the TypeScript process, so repeated lookups are cached (CACHED_QUERIES, #58).
-import * as is from 'typescript/unstable/ast';
-import { API as TSAPI, ModuleKind, SymbolFlags } from 'typescript/unstable/sync';
-import { NodeFlags, ScriptTarget, SyntaxKind, ModifierFlags } from 'typescript/unstable/ast';
+import * as is from 'typescript/ast';
+import { API as TSAPI, ModuleKind, SymbolFlags } from 'typescript/sync';
+import { NodeFlags, ScriptTarget, SyntaxKind, ModifierFlags } from 'typescript/ast';
 
 // Shim: the familiar `ts` namespace over the TS 7.0 API.
 // The concrete is*-predicates (isBinaryExpression, …) and the enums come from unstable/ast
@@ -1201,14 +1201,14 @@ export function checkRules(root, api) {
         }
     }
     const files = [...walk(SRC)];
-    // updateSnapshot initialises the client itself; opening the disk-backed config discovers the
+    // createSnapshot initialises the client itself; opening the disk-backed config discovers the
     // scanned src files, so neither a private ensureInitialized() call nor an `openFiles` list is
-    // needed. (UpdateSnapshotParams has no `files` field — unknown fields are silently dropped.)
+    // needed. (CreateSnapshotParams has no `files` field — unknown fields are silently dropped.)
     // An opened project stays open across snapshots until it is closed, so the project is taken by
     // its config path rather than by position, and closed when the run ends.
-    const snapshot = api.updateSnapshot({ openProjects: [TS_CONFIG_PATH] });
+    const snapshot = api.createSnapshot({ openProjects: [TS_CONFIG_PATH] });
     try {
-        const project = snapshot.getProject(TS_CONFIG_PATH);
+        const project = snapshot.getConfiguredProject(TS_CONFIG_PATH);
         const program = project.program;
         const checker = wrapChecker(project.checker, project);
         for (const file of files) {
@@ -1238,7 +1238,7 @@ export function checkRules(root, api) {
         }
     } finally {
         snapshot.dispose();
-        api.updateSnapshot({ closeProjects: [TS_CONFIG_PATH] }).dispose();
+        api.createSnapshot({ closeProjects: [TS_CONFIG_PATH] }).dispose();
     }
     return { findings, stats: { ...checkerStats } };
 }

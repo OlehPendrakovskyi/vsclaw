@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { API } from 'typescript/unstable/sync';
+import { API } from 'typescript/sync';
 import { checkRules } from '../../scripts/check-rules.mjs';
 import { makeTempDir } from './helpers/tempDir';
 
