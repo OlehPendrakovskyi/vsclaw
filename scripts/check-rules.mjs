@@ -30,9 +30,9 @@ import { pathToFileURL } from 'node:url';
 // while the Checker provides getSymbolAtLocation / getTypeAtLocation / getAliasedSymbol /
 // getExportSpecifierLocalTargetSymbol / getShorthandAssignmentValueSymbol. Each checker call is a
 // round trip to the TypeScript process, so repeated lookups are cached (CACHED_QUERIES, #58).
-import * as is from 'typescript/unstable/ast';
-import { API as TSAPI, ModuleKind, SymbolFlags } from 'typescript/unstable/sync';
-import { NodeFlags, ScriptTarget, SyntaxKind, ModifierFlags } from 'typescript/unstable/ast';
+import * as is from 'typescript/ast';
+import { API as TSAPI, ModuleKind, SymbolFlags } from 'typescript/sync';
+import { NodeFlags, ScriptTarget, SyntaxKind, ModifierFlags } from 'typescript/ast';
 
 // Shim: the familiar `ts` namespace over the TS 7.0 API.
 // The concrete is*-predicates (isBinaryExpression, …) and the enums come from unstable/ast
