@@ -66,7 +66,7 @@ describe('scripts/check-rules.mjs', () => {
 
             expect(first).toHaveLength(1);
             expect(second).toEqual([]);
-            const snapshot = api.updateSnapshot();
+            const snapshot = api.createSnapshot();
             expect(snapshot.getProjects()).toEqual([]);
             snapshot.dispose();
         } finally {

@@ -1201,12 +1201,12 @@ export function checkRules(root, api) {
         }
     }
     const files = [...walk(SRC)];
-    // updateSnapshot initialises the client itself; opening the disk-backed config discovers the
+    // createSnapshot initialises the client itself; opening the disk-backed config discovers the
     // scanned src files, so neither a private ensureInitialized() call nor an `openFiles` list is
-    // needed. (UpdateSnapshotParams has no `files` field — unknown fields are silently dropped.)
+    // needed. (CreateSnapshotParams has no `files` field — unknown fields are silently dropped.)
     // An opened project stays open across snapshots until it is closed, so the project is taken by
     // its config path rather than by position, and closed when the run ends.
-    const snapshot = api.updateSnapshot({ openProjects: [TS_CONFIG_PATH] });
+    const snapshot = api.createSnapshot({ openProjects: [TS_CONFIG_PATH] });
     try {
         const project = snapshot.getProject(TS_CONFIG_PATH);
         const program = project.program;
@@ -1238,7 +1238,7 @@ export function checkRules(root, api) {
         }
     } finally {
         snapshot.dispose();
-        api.updateSnapshot({ closeProjects: [TS_CONFIG_PATH] }).dispose();
+        api.createSnapshot({ closeProjects: [TS_CONFIG_PATH] }).dispose();
     }
     return { findings, stats: { ...checkerStats } };
 }
