@@ -318,13 +318,13 @@
     "@types/ws": "^8.18.2",
     "@vitest/coverage-v8": "5.1.2",
     "@vscode/vsce": "4.1.1",
-    "ajv": "^8.20.0",
+    "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1",
     "esbuild": "^0.28.2",
     "jsdom": "^31.3.0",
     "license-checker-rseidelsohn": "^5.0.1",
     "ovsx": "1.5.0",
-    "oxlint": "^1.99.0",
+    "oxlint": "^1.100.0",
     "oxlint-tsgolint": "7.1.2000",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
@@ -332,7 +332,7 @@
   "dependencies": {
     "@create-markdown/core": "^2.0.3",
     "@create-markdown/preview": "^2.0.3",
-    "koffi": "3.5.1",
+    "koffi": "3.6.0",
     "lodash-es": "^4.18.1",
     "ws": "^8.23.4"
   }
